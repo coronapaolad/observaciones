@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formulario de Observación de Clase</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --deep: #16213e;
+    --mid: #0f3460;
+    --accent: #c8963e;
+    --accent-light: #e8b86d;
+    --cream: #faf7f2;
+    --paper: #f5f0e8;
+    --rule: #d4c9b0;
+    --muted: #7a7060;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--cream);
+    font-family: 'Source Serif 4', Georgia, serif;
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  .screen-wrapper {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  /* ── MASTHEAD ── */
+  .masthead {
+    display: flex;
+    align-items: flex-end;
+    gap: 1.5rem;
+    border-bottom: 3px solid var(--ink);
+    padding-bottom: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .masthead-badge {
+    background: var(--mid);
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 0.4rem 0.8rem;
+    border-radius: 2px;
+    white-space: nowrap;
+    line-height: 1;
+  }
+
+  .masthead-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.1rem;
+    font-weight: 700;
+    color: var(--deep);
+    line-height: 1.1;
+  }
+
+  .masthead-title span { color: var(--accent); }
+
+  .subtitle {
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-style: italic;
+    margin-top: 0.25rem;
+    letter-spacing: 0.02em;
+  }
+
+  /* ── META STRIP ── */
+  .meta-strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1rem;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 1.1rem 1.4rem;
+    margin-bottom: 2rem;
+  }
+
+  .meta-field label {
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.3rem;
+  }
+
+  .meta-field input {
+    width: 100%;
+    border: none;
+    border-bottom: 1.5px solid var(--rule);
+    background: transparent;
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.95rem;
+    color: var(--ink);
+    padding: 0.25rem 0.1rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .meta-field input:focus { border-bottom-color: var(--accent); }
+
+  /* ── SECTIONS ── */
+  .section { margin-bottom: 2.2rem; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .section-number {
+    background: var(--accent);
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--deep);
+    border-bottom: 1px solid var(--accent-light);
+    padding-bottom: 0.25rem;
+    flex: 1;
+  }
+
+  /* ── TABLES ── */
+  .obs-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border: 1.5px solid var(--rule);
+    font-size: 0.875rem;
+  }
+
+  .obs-table thead th {
+    background: var(--deep);
+    color: #e8dcc8;
+    font-family: 'Source Serif 4', serif;
+    font-weight: 600;
+    font-size: 0.77rem;
+    letter-spacing: 0.04em;
+    padding: 0.7rem 0.85rem;
+    text-align: left;
+    border-right: 1px solid rgba(255,255,255,0.12);
+    vertical-align: top;
+  }
+
+  .obs-table thead th:last-child { border-right: none; }
+
+  .obs-table tbody tr { border-bottom: 1px solid var(--rule); }
+  .obs-table tbody tr:last-child { border-bottom: none; }
+
+  .obs-table td {
+    padding: 0.45rem 0.6rem;
+    vertical-align: top;
+    border-right: 1px solid var(--rule);
+  }
+
+  .obs-table td:last-child { border-right: none; }
+
+  .row-label {
+    background: var(--mid);
+    color: #d8cbb8;
+    font-weight: 600;
+    font-size: 0.77rem;
+    letter-spacing: 0.03em;
+    padding: 0.6rem 0.85rem !important;
+    border-right: 2px solid var(--accent) !important;
+    vertical-align: middle !important;
+    min-width: 110px;
+    white-space: nowrap;
+  }
+
+  .row-label-special {
+    background: var(--deep);
+    color: var(--accent-light);
+    font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 0.03em;
+    padding: 0.6rem 0.85rem !important;
+    border-right: 2px solid var(--accent) !important;
+    vertical-align: middle !important;
+    min-width: 110px;
+    font-style: italic;
+  }
+
+  .obs-table textarea {
+    width: 100%;
+    min-height: 58px;
+    border: none;
+    background: transparent;
+    resize: vertical;
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.86rem;
+    color: var(--ink);
+    line-height: 1.5;
+    padding: 0.2rem;
+    outline: none;
+    transition: background 0.2s;
+  }
+
+  .obs-table textarea:focus {
+    background: rgba(200,150,62,0.06);
+    border-radius: 2px;
+  }
+
+  /* ── SI / NO toggle ── */
+  .sino-cell {
+    text-align: center;
+    vertical-align: middle !important;
+    padding: 0.5rem !important;
+    min-width: 88px;
+  }
+
+  .sino-wrap { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; }
+
+  .sino-label {
+    font-size: 0.67rem;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .toggle-group {
+    display: flex;
+    border: 1.5px solid var(--rule);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .toggle-group input[type="radio"] { display: none; }
+
+  .toggle-group label {
+    padding: 0.25rem 0.65rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    background: white;
+    color: var(--muted);
+    border-right: 1px solid var(--rule);
+    transition: background 0.15s, color 0.15s;
+    user-select: none;
+    line-height: 1.4;
+  }
+
+  .toggle-group label:last-child { border-right: none; }
+
+  .toggle-group input[type="radio"]:checked + label.lbl-si {
+    background: #2d6a4f !important;
+    color: white !important;
+  }
+
+  .toggle-group input[type="radio"]:checked + label.lbl-no {
+    background: #8b2635 !important;
+    color: white !important;
+  }
+
+  /* ── Tabla 3 ── */
+  .dim-label {
+    background: var(--deep);
+    color: var(--accent-light);
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-size: 0.82rem;
+    padding: 0.7rem 0.9rem !important;
+    vertical-align: middle !important;
+    min-width: 150px;
+    border-right: 2px solid var(--accent) !important;
+  }
+
+  .dim-aspects {
+    background: var(--paper);
+    color: var(--muted);
+    font-size: 0.76rem;
+    font-style: italic;
+    line-height: 1.55;
+    padding: 0.6rem 0.9rem !important;
+    vertical-align: top;
+  }
+
+  /* ── ACTIONS ── */
+  .actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 2rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .btn {
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    padding: 0.7rem 1.8rem;
+    border-radius: 3px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.18s;
+  }
+
+  .btn-primary { background: var(--mid); color: white; border-color: var(--mid); }
+  .btn-primary:hover { background: var(--deep); border-color: var(--deep); }
+  .btn-ghost { background: transparent; color: var(--mid); border-color: var(--mid); }
+  .btn-ghost:hover { background: var(--mid); color: white; }
+
+  .hint {
+    text-align: center;
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-top: 0.6rem;
+    font-style: italic;
+  }
+
+  /* ══════════════════════════════════
+     PRINT – PDF optimizado
+  ══════════════════════════════════ */
+  @media print {
+    @page { size: A4; margin: 14mm 13mm 14mm 13mm; }
+
+    /* Forzar colores de fondo en todos los navegadores */
+    * {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+      color-adjust: exact !important;
+    }
+
+    body { background: white !important; font-size: 8pt; }
+    .screen-wrapper { max-width: 100%; padding: 0; }
+    .actions, .hint { display: none !important; }
+
+    .masthead {
+      border-bottom: 2pt solid #1a1a2e;
+      margin-bottom: 9pt;
+      padding-bottom: 4pt;
+    }
+    .masthead-title { font-size: 14pt; }
+    .masthead-badge { font-size: 6pt; background: #0f3460 !important; color: white !important; }
+    .subtitle { font-size: 7pt; }
+
+    .meta-strip {
+      background: #f5f0e8 !important;
+      border: 0.5pt solid #bbb;
+      padding: 6pt 9pt;
+      margin-bottom: 9pt;
+    }
+    .meta-field label { font-size: 6pt; }
+    .meta-field input { border-bottom: 0.5pt solid #999; font-size: 8pt; }
+
+    .section { margin-bottom: 9pt; page-break-inside: avoid; }
+    .section-header { margin-bottom: 4pt; }
+    .section-title { font-size: 10pt; }
+    .section-number {
+      width: 1.4rem; height: 1.4rem; font-size: 7pt;
+      background: #c8963e !important;
+      color: white !important;
+    }
+
+    .obs-table { font-size: 7pt; border: 0.75pt solid #bbb; }
+
+    .obs-table thead th {
+      background: #16213e !important;
+      color: #e8dcc8 !important;
+      font-size: 6.5pt;
+      padding: 3.5pt 5pt;
+    }
+
+    .obs-table tbody tr:nth-child(even) td { background: #f5f0e8 !important; }
+    .obs-table td { padding: 3pt 4pt; }
+
+    .row-label {
+      background: #0f3460 !important;
+      color: #d8cbb8 !important;
+      font-size: 6.5pt;
+      padding: 3.5pt 5pt !important;
+    }
+
+    .row-label-special {
+      background: #16213e !important;
+      color: #e8b86d !important;
+      font-size: 6.5pt;
+      padding: 3.5pt 5pt !important;
+    }
+
+    .dim-label {
+      background: #16213e !important;
+      color: #e8b86d !important;
+      font-size: 7pt;
+      padding: 4pt 5pt !important;
+    }
+
+    .dim-aspects {
+      background: #f5f0e8 !important;
+      font-size: 6pt;
+      padding: 3pt 5pt !important;
+    }
+
+    .obs-table textarea {
+      min-height: 32pt;
+      font-size: 7pt;
+      overflow: visible;
+      height: auto;
+    }
+
+    /* Toggles en impresión */
+    .sino-cell { min-width: 58pt; padding: 2pt 3pt !important; }
+    .sino-label { font-size: 5.5pt; }
+    .toggle-group { border: 0.5pt solid #bbb; }
+    .toggle-group label { font-size: 6pt; padding: 1.5pt 5pt; }
+
+    .toggle-group input[type="radio"]:checked + label.lbl-si {
+      background: #2d6a4f !important;
+      color: white !important;
+    }
+    .toggle-group input[type="radio"]:checked + label.lbl-no {
+      background: #8b2635 !important;
+      color: white !important;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="screen-wrapper">
+
+  <!-- MASTHEAD -->
+  <div class="masthead">
+    <div>
+      <div class="masthead-badge">Instrumento Docente</div>
+      <h1 class="masthead-title">Observación de <span>Clase</span></h1>
+      <div class="subtitle">Registro sistemático para la práctica reflexiva</div>
+    </div>
+  </div>
+
+  <!-- METADATOS -->
+  <div class="meta-strip">
+    <div class="meta-field">
+      <label>Docente observado/a</label>
+      <input type="text" placeholder="—">
+    </div>
+    <div class="meta-field">
+      <label>Institución / Nivel</label>
+      <input type="text" placeholder="—">
+    </div>
+    <div class="meta-field">
+      <label>Asignatura / Espacio curricular</label>
+      <input type="text" placeholder="—">
+    </div>
+    <div class="meta-field">
+      <label>Fecha de observación</label>
+      <input type="date" id="fecha">
+    </div>
+    <div class="meta-field">
+      <label>Año / Sección</label>
+      <input type="text" placeholder="—">
+    </div>
+  </div>
+
+  <!-- TABLA 1 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">1</div>
+      <div class="section-title">Planificación de la observación</div>
+    </div>
+    <table class="obs-table">
+      <thead>
+        <tr>
+          <th style="width:25%">¿Qué quiero observar?</th>
+          <th style="width:25%">¿Por qué quiero observarlo?</th>
+          <th style="width:22%">¿Qué dimensión priorizo?</th>
+          <th style="width:28%">¿Qué aspectos voy a registrar?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><textarea placeholder="Describí el foco de la observación…"></textarea></td>
+          <td><textarea placeholder="Fundamentos o propósito…"></textarea></td>
+          <td><textarea placeholder="Técnica, social, pedagógica…"></textarea></td>
+          <td><textarea placeholder="Indicadores o situaciones a registrar…"></textarea></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- TABLA 2 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">2</div>
+      <div class="section-title">Registro por momentos de la enseñanza</div>
+    </div>
+    <table class="obs-table">
+      <thead>
+        <tr>
+          <th style="width:14%">Momento</th>
+          <th style="width:22%">¿Qué ocurrió?</th>
+          <th style="width:20%">¿Cuál parecía ser el propósito?</th>
+          <th style="width:20%">¿Qué decisiones tomó el docente?</th>
+          <th style="width:24%">¿Qué emergentes aparecieron?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Momentos con las 4 columnas normales -->
+        <tr>
+          <td class="row-label">Inicio</td>
+          <td><textarea placeholder="Descripción…"></textarea></td>
+          <td><textarea placeholder="Propósito percibido…"></textarea></td>
+          <td><textarea placeholder="Decisiones observadas…"></textarea></td>
+          <td><textarea placeholder="Situaciones inesperadas…"></textarea></td>
+        </tr>
+        <tr>
+          <td class="row-label">Desarrollo</td>
+          <td><textarea placeholder="Descripción…"></textarea></td>
+          <td><textarea placeholder="Propósito percibido…"></textarea></td>
+          <td><textarea placeholder="Decisiones observadas…"></textarea></td>
+          <td><textarea placeholder="Situaciones inesperadas…"></textarea></td>
+        </tr>
+        <tr>
+          <td class="row-label">Cierre</td>
+          <td><textarea placeholder="Descripción…"></textarea></td>
+          <td><textarea placeholder="Propósito percibido…"></textarea></td>
+          <td><textarea placeholder="Decisiones observadas…"></textarea></td>
+          <td><textarea placeholder="Situaciones inesperadas…"></textarea></td>
+        </tr>
+
+        <!-- TRANSICIONES: etiqueta + textarea + 2 toggles -->
+        <tr>
+          <td class="row-label-special">Transiciones</td>
+          <td colspan="2"><textarea placeholder="Descripción de las transiciones observadas…"></textarea></td>
+          <td class="sino-cell">
+            <div class="sino-wrap">
+              <span class="sino-label">¿Hubo?</span>
+              <div class="toggle-group">
+                <input type="radio" name="trans_hubo" id="th_si" value="si">
+                <label for="th_si" class="lbl-si">Sí</label>
+                <input type="radio" name="trans_hubo" id="th_no" value="no">
+                <label for="th_no" class="lbl-no">No</label>
+              </div>
+            </div>
+          </td>
+          <td class="sino-cell">
+            <div class="sino-wrap">
+              <span class="sino-label">¿Funcionaron?</span>
+              <div class="toggle-group">
+                <input type="radio" name="trans_func" id="tf_si" value="si">
+                <label for="tf_si" class="lbl-si">Sí</label>
+                <input type="radio" name="trans_func" id="tf_no" value="no">
+                <label for="tf_no" class="lbl-no">No</label>
+              </div>
+            </div>
+          </td>
+        </tr>
+
+        <!-- EMERGENTES: etiqueta + textarea + 2 toggles -->
+        <tr>
+          <td class="row-label-special">Emergentes / situaciones inesperadas</td>
+          <td colspan="2"><textarea placeholder="Descripción de los emergentes observados…"></textarea></td>
+          <td class="sino-cell">
+            <div class="sino-wrap">
+              <span class="sino-label">¿Hubo?</span>
+              <div class="toggle-group">
+                <input type="radio" name="emerg_hubo" id="eh_si" value="si">
+                <label for="eh_si" class="lbl-si">Sí</label>
+                <input type="radio" name="emerg_hubo" id="eh_no" value="no">
+                <label for="eh_no" class="lbl-no">No</label>
+              </div>
+            </div>
+          </td>
+          <td class="sino-cell">
+            <div class="sino-wrap">
+              <span class="sino-label">¿Se resolvieron?</span>
+              <div class="toggle-group">
+                <input type="radio" name="emerg_func" id="ef_si" value="si">
+                <label for="ef_si" class="lbl-si">Sí</label>
+                <input type="radio" name="emerg_func" id="ef_no" value="no">
+                <label for="ef_no" class="lbl-no">No</label>
+              </div>
+            </div>
+          </td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div>
+
+  <!-- TABLA 3 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">3</div>
+      <div class="section-title">Registro por dimensiones</div>
+    </div>
+    <table class="obs-table">
+      <thead>
+        <tr>
+          <th style="width:18%">Dimensión</th>
+          <th style="width:40%">Aspectos observables posibles</th>
+          <th style="width:42%">Registro / observaciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="dim-label">Técnico&#8209;administrativa</td>
+          <td class="dim-aspects">Planificación, organización institucional, tiempos, registros académicos, normativa, secuenciación institucional.</td>
+          <td><textarea style="min-height:72px" placeholder="Notas y observaciones…"></textarea></td>
+        </tr>
+        <tr>
+          <td class="dim-label">Social y vincular</td>
+          <td class="dim-aspects">Participación, clima de trabajo, interacciones, circulación de la palabra, escucha, acompañamiento, dinámicas grupales.</td>
+          <td><textarea style="min-height:72px" placeholder="Notas y observaciones…"></textarea></td>
+        </tr>
+        <tr>
+          <td class="dim-label">Pedagógica y didáctica</td>
+          <td class="dim-aspects">Consignas, estrategias de enseñanza, preguntas, silencios, intervenciones docentes, propuestas de trabajo, modos de explicación.</td>
+          <td><textarea style="min-height:72px" placeholder="Notas y observaciones…"></textarea></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- NOTAS FINALES -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number" style="background:var(--muted); font-size:1rem">✎</div>
+      <div class="section-title">Notas finales / síntesis</div>
+    </div>
+    <table class="obs-table">
+      <tbody>
+        <tr>
+          <td><textarea style="min-height:82px; width:100%; font-size:0.9rem" placeholder="Observaciones generales, reflexiones, preguntas que quedaron abiertas…"></textarea></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ACTIONS -->
+  <div class="actions">
+    <button class="btn btn-ghost" onclick="limpiarFormulario()">Limpiar formulario</button>
+    <button class="btn btn-primary" onclick="window.print()">🖨 Imprimir / Guardar PDF</button>
+  </div>
+  <p class="hint">
+    Al imprimir, activá <strong>"Gráficos de fondo"</strong> (o <em>Background graphics</em>) para que los colores del PDF se vean correctamente.
+  </p>
+
+</div>
+
+<script>
+  document.getElementById('fecha').value = new Date().toISOString().split('T')[0];
+
+  document.querySelectorAll('textarea').forEach(ta => {
+    ta.addEventListener('input', function() {
+      this.style.height = 'auto';
+      this.style.height = this.scrollHeight + 'px';
+    });
+  });
+
+  function limpiarFormulario() {
+    if (!confirm('¿Seguro que querés limpiar todos los campos?')) return;
+    document.querySelectorAll('textarea').forEach(ta => { ta.value = ''; ta.style.height = 'auto'; });
+    document.querySelectorAll('input[type="text"]').forEach(i => i.value = '');
+    document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+    document.getElementById('fecha').value = new Date().toISOString().split('T')[0];
+  }
+</script>
+</body>
+</html>
